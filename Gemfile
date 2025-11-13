@@ -45,7 +45,7 @@ gem 'geocoder', '~> 1.8', '>= 1.8.6'
 gem 'weather_gov_api', '0.4.0'
 
 group :development, :test do
-  gem 'rspec-rails', '~> 6.1'
+  gem 'rspec-rails', '~> 8.0'
   gem 'rails-controller-testing'
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
