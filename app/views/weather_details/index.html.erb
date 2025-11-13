@@ -1,0 +1,59 @@
+<h1>Weather Details</h1>
+
+<%= form_with url: weather_details_search_path, method: :get, local: true do |form| %>
+  <%= form.label :name, "Enter Location Details:" %>
+  <%= form.text_field :location, placeholder: "Enter at least 5 characters", minlength: 5, style: "width: 200px;" %>
+  <%= form.submit "Search", id: 'location', disabled: true, id: "search_button" %>
+<% end %>
+
+<% if @response.present? %>
+  <h2>Results:</h2>
+  <div><%= "Searched location: #{@location}" %></div>
+  
+  <% if @response[:cached] %> (Results from cached data) <% end %>
+  <p style="margin: 10px"> </p>
+  <div>
+    <b>Current Temperature:</b>
+    <%= "#{@response[:current]} °C" %>
+  </div>
+  <p style="margin: 10px"> </p>
+
+  <b>Forecast:</b>
+  <p style="margin: 2px"> </p>
+  <div>
+    Today:
+    <%= "Expected Temperature To night #{@response[:forecast][0][:min]} °C" %>
+  </div>
+
+  <div>
+    Tomorrow:
+    <%= "Expected Min Temperature #{@response[:forecast][1][:min]} °C, " %>
+    <%= "Expected Max Temperature #{@response[:forecast][1][:max]} °C" %>
+  </div>
+
+  <div>
+    Day after Tomorrow:
+    <%= "Expected Min Temperature #{@response[:forecast][2][:min]} °C, " %>
+    <%= "Expected Max Temperature #{@response[:forecast][2][:max]} °C" %>
+  </div>
+<% elsif @error.present? %>
+  <p> <%= @error %> </p>
+<% end %>
+
+
+<script>
+  document.addEventListener("turbo:load", function() {
+    const locationInput = document.getElementById("location");
+    const searchButton = document.getElementById("search_button");
+
+    function validateInput() {
+      if (locationInput.value.trim().length >= 5) {
+        searchButton.disabled = false;
+      } else {
+        searchButton.disabled = true;
+      }
+    }
+
+    locationInput.addEventListener("input", validateInput);
+  });
+</script>
